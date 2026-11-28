@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enneagram World | Explore Your Personality</title>
+
+<style>
+:root {
+  --bg: #090d18;
+  --panel: #141c2e;
+  --panel2: #1b2740;
+  --text: #f1f5ff;
+  --muted: #aab6cc;
+  --accent: #a78bfa;
+  --border: #2b3852;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: #111a2c;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+  font-size: 14px;
+}
+
+nav a:hover { color: var(--accent); }
+
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(135deg,#151d35,#302052,#10182c);
+}
+
+.hero h1 {
+  font-size: clamp(35px,6vw,65px);
+  margin: 0 0 15px;
+}
+
+.hero h1 span { color: var(--accent); }
+
+.hero p {
+  max-width: 650px;
+  margin: 15px auto;
+  color: #d1d9ed;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  margin: 8px;
+  background: var(--accent);
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover { background: #c4b5fd; }
+
+section {
+  padding: 55px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  font-size: 30px;
+  color: var(--accent);
+}
+
+.section-title p { color: var(--muted); }
+
+.search {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  padding: 14px;
+  margin: 20px auto 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: white;
+  font-size: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 13px;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.card h3 { color: var(--accent); }
+
+.card p { color: var(--muted); }
+
+.tag {
+  display: inline-block;
+  background: var(--panel2);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #d4c7ff;
+}
+
+#quiz {
+  background: #111a2c;
+  text-align: center;
+}
+
+.quiz-box {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px;
+  background: var(--panel);
+  border-radius: 12px;
+}
+
+.quiz-box label {
+  display: block;
+  padding: 12px;
+  margin: 9px 0;
+  background: var(--panel2);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.quiz-box label:hover { border: 1px solid var(--accent); }
+
+#result {
+  margin-top: 20px;
+  color: #c4b5fd;
+  font-size: 19px;
+}
+
+.info {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  background: #111a2c;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+footer a { color: var(--accent); }
+
+.hidden { display: none; }
+
+@media(max-width:600px) {
+  header { justify-content: center; gap: 12px; }
+  nav { text-align: center; }
+  nav a { display: inline-block; }
+  section { padding: 40px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ ENNEAGRAM WORLD</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#types">Types</a>
+    <a href="#wings">Wings</a>
+    <a href="#quiz">Personality Quiz</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Discover Your <span>Inner World</span></h1>
+  <p>
+    Explore the nine Enneagram personalities, understand all
+    eighteen wings, and discover different ways people think,
+    feel and behave.
+  </p>
+  <a href="#types" class="btn">Explore Personalities</a>
+  <a href="#quiz" class="btn">Take the Quiz</a>
+</div>
+
+<section id="types">
+  <div class="section-title">
+    <h2>The 9 Enneagram Types</h2>
+    <p>Explore the nine main personality patterns.</p>
+  </div>
+
+  <input class="search" id="typeSearch"
+  placeholder="Search personality types..."
+  oninput="searchTypes()">
+
+  <div class="grid" id="typeGrid"></div>
+</section>
+
+<section id="wings">
+  <div class="section-title">
+    <h2>The 18 Enneagram Wings</h2>
+    <p>Discover the two neighboring wings of each type.</p>
+  </div>
+  <div class="grid" id="wingGrid"></div>
+</section>
+
+<section id="quiz">
+  <div class="section-title">
+    <h2>Personality Discovery Quiz</h2>
+    <p>Answer these questions to explore which type may fit your preferences.</p>
+  </div>
+
+  <div class="quiz-box">
+    <h3 id="question">Question 1</h3>
+    <div id="answers"></div>
+    <button class="btn" onclick="nextQuestion()">Next Question</button>
+    <div id="result"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <h2>About Enneagram World</h2>
+  </div>
+  <div class="info">
+    <p>
+      Enneagram World is an educational personality website
+      created to explore the nine Enneagram types and their
+      eighteen wings.
+    </p>
+    <p>
+      Our goal is to encourage self-awareness, curiosity,
+      learning and understanding of different personalities.
+    </p>
+    <p>
+      The Enneagram is a personality framework, not a medical
+      or psychological diagnosis. This website's quiz is for
+      exploration and entertainment, not a validated assessment.
+    </p>
+  </div>
+</section>
+
+<section id="business">
+  <div class="section-title">
+    <h2>Support This Website</h2>
+    <p>Help us grow and create more personality resources.</p>
+  </div>
+  <div class="info">
+    <div class="card">
+      <h3>Future Opportunities</h3>
+      <p>Original digital personality guides.</p>
+      <p>Educational resources and downloadable materials.</p>
+      <p>Advertising and sponsorship opportunities.</p>
+      <p><small>Monetization will require eligible accounts,
+      appropriate permissions and platform approval.</small></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Enneagram World. All rights reserved.</p>
+  <p>Created for personality exploration and education.</p>
+  <p>Explore. Understand. Discover.</p>
+</footer>
+
+<script>
+
+const types = [
+{
+id:1, name:"The Reformer",
+title:"The Perfectionist",
+desc:"Principled, responsible, organized and motivated to improve things.",
+strength:"Integrity and responsibility",
+challenge:"Can become overly critical."
+},
+{
+id:2, name:"The Helper",
+title:"The Caring Type",
+desc:"Warm, generous, supportive and attentive to other people's needs.",
+strength:"Compassion and generosity",
+challenge:"May neglect personal needs."
+},
+{
+id:3, name:"The Achiever",
+title:"The Performer",
+desc:"Ambitious, adaptable, productive and motivated by achievement.",
+strength:"Determination and confidence",
+challenge:"May focus too much on success."
+},
+{
+id:4, name:"The Individualist",
+title:"The Romantic",
+desc:"Creative, expressive, introspective and interested in personal identity.",
+strength:"Creativity and originality",
+challenge:"May become overly self-focused."
+},
+{
+id:5, name:"The Investigator",
+title:"The Observer",
+desc:"Analytical, independent, curious and interested in understanding complex ideas.",
+strength:"Knowledge and insight",
+challenge:"May withdraw too much."
+},
+{
+id:6, name:"The Loyalist",
+title:"The Questioner",
+desc:"Careful, thoughtful, loyal and interested in security and preparation.",
+strength:"Loyalty and preparedness",
+challenge:"May overthink possibilities."
+},
+{
+id:7, name:"The Enthusiast",
+title:"The Adventurer",
+desc:"Energetic, imaginative, curious and attracted to new experiences.",
+strength:"Optimism and creativity",
+challenge:"May avoid difficult feelings."
+},
+{
+id:8, name:"The Challenger",
+title:"The Protector",
+desc:"Assertive, independent, decisive and interested in personal control.",
+strength:"Courage and leadership",
+challenge:"May become overly forceful."
+},
+{
+id:9, name:"The Peacemaker",
+title:"The Mediator",
+desc:"Calm, accepting, patient and motivated by harmony.",
+strength:"Patience and understanding",
+challenge:"May avoid necessary conflict."
+}
+];
+
+const wingData = {
+1:["1w9","1w2"],
+2:["2w1","2w3"],
+3:["3w2","3w4"],
+4:["4w3","4w5"],
+5:["5w4","5w6"],
+6:["6w5","6w7"],
+7:["7w6","7w8"],
+8:["8w7","8w9"],
+9:["9w8","9w1"]
+};
+
+function showTypes(list) {
+  const grid = document.getElementById("typeGrid");
+  grid.innerHTML = "";
+
+  list.forEach(t => {
+    grid.innerHTML += `
+      <div class="card">
+        <span class="tag">TYPE ${t.id}</span>
+        <h3>${t.name}</h3>
+        <h4>${t.title}</h4>
+        <p>${t.desc}</p>
+        <p><b>Strength:</b> ${t.strength}</p>
+        <p><b>Challenge:</b> ${t.challenge}</p>
+      </div>
+    `;
+  });
+}
+
+function searchTypes() {
+  const value = document.getElementById("typeSearch")
+    .value.toLowerCase();
+
+  const filtered = types.filter(t =>
+    (t.name + t.title + t.desc + t.id)
+    .toLowerCase().includes(value)
+  );
+
+  showTypes(filtered);
+}
+
+showTypes(types);
+
+const wingDescriptions = {
+  1:"Principled and improvement-oriented.",
+  2:"Supportive and people-focused.",
+  3:"Ambitious and expressive.",
+  4:"Creative and individualistic.",
+  5:"Analytical and independent.",
+  6:"Careful and security-conscious.",
+  7:"Adventurous and imaginative.",
+  8:"Assertive and protective.",
+  9:"Peaceful and accommodating."
+};
+
+const wingGrid = document.getElementById("wingGrid");
+
+Object.keys(wingData).forEach(number => {
+  wingData[number].forEach(wing => {
+    wingGrid.innerHTML += `
+      <div class="card">
+        <span class="tag">ENNEAGRAM WING</span>
+        <h3>${wing}</h3>
+        <p>${wingDescriptions[number]}</p>
+        <p>A combination of Type ${number} and
+        its neighboring personality influence.</p>
+      </div>
+    `;
+  });
+});
+
+// Personality exploration quiz
+
+const questions = [
+{
+q:"What motivates you most?",
+a:[
+["Doing what is right",1],
+["Helping people",2],
+["Achieving goals",3],
+["Being authentic",4],
+["Understanding things",5],
+["Feeling prepared",6],
+["Having new experiences",7],
+["Being independent",8],
+["Finding peace",9]
+]
+},
+{
+q:"How do you approach problems?",
+a:[
+["Find the correct solution",1],
+["Consider everyone's needs",2],
+["Work efficiently",3],
+["Reflect deeply",4],
+["Research and analyze",5],
+["Consider possible risks",6],
+["Explore different options",7],
+["Take charge",8],
+["Look for compromise",9]
+]
+},
+{
+q:"Which quality matters most to you?",
+a:[
+["Integrity",1],
+["Kindness",2],
+["Achievement",3],
+["Originality",4],
+["Knowledge",5],
+["Loyalty",6],
+["Freedom",7],
+["Strength",8],
+["Harmony",9]
+]
+}
+];
+
+let current = 0;
+let scores = Array(10).fill(0);
+let selected = null;
+
+function displayQuestion() {
+  const q = questions[current];
+  document.getElementById("question").innerText =
+    `Question ${current+1}: ${q.q}`;
+
+  document.getElementById("answers").innerHTML =
+    q.a.map((answer,i) => `
+      <label>
+        <input type="radio" name="answer"
+        value="${answer[1]}" onchange="selected=${answer[1]}">
+        ${answer[0]}
+      </label>
+    `).join("");
+
+  document.getElementById("result").innerText = "";
+}
+
+function nextQuestion() {
+  if(selected === null) {
+    alert("Please select an answer first!");
+    return;
+  }
+
+  scores[selected]++;
+  selected = null;
+  current++;
+
+  if(current < questions.length) {
+    displayQuestion();
+  } else {
+    const highest = Math.max(...scores);
+    const resultType = scores.indexOf(highest);
+    const type = types.find(t => t.id === resultType);
+
+    document.getElementById("question").innerText =
+      "Your exploration result";
+
+    document.getElementById("answers").innerHTML = "";
+
+    document.getElementById("result").innerHTML =
+      `<h2>${type.name}</h2>
+      <p>${type.desc}</p>
+      <p>This is only a preliminary result based on three
+      questions, not a reliable personality assessment.</p>
+      <button class="btn" onclick="restartQuiz()">Try Again</button>`;
+  }
+}
+
+function restartQuiz() {
+  current = 0;
+  scores = Array(10).fill(0);
+  selected = null;
+  displayQuestion();
+}
+
+displayQuestion();
+
+</script>
+</body>
+</html>
